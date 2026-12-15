@@ -49,6 +49,25 @@ curl -s localhost:8000/v1/discover -H 'content-type: application/json' \
   -d '{"site": "fastapi.tiangolo.com", "limit": 5}'
 ```
 
+Response:
+
+```json
+{
+  "site": "https://fastapi.tiangolo.com/",
+  "roots": ["https://fastapi.tiangolo.com/sitemap.xml"],
+  "count": 2,
+  "urls": [
+    {"url": "https://fastapi.tiangolo.com/", "lastmod": null, "sitemap": "https://fastapi.tiangolo.com/sitemap.xml"},
+    {"url": "https://fastapi.tiangolo.com/about/", "lastmod": null, "sitemap": "https://fastapi.tiangolo.com/sitemap.xml"}
+  ],
+  "sitemaps": [{"sitemap": "https://fastapi.tiangolo.com/sitemap.xml", "kind": "urlset", "entries": 158}],
+  "errors": [],
+  "truncated": {"reason": "url_limit", "unvisited_sitemaps": 0}
+}
+```
+
+A sitemap that fails to load is listed in `errors`, and the walk continues. `truncated` is `null` when every matching URL was returned. Otherwise its `reason` is `url_limit` or `sitemap_limit`.
+
 Stream events have a `type` of `url`, `sitemap`, `error`, or `truncated`.
 
 ```bash
